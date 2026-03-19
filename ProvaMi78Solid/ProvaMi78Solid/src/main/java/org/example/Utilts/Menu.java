@@ -1,5 +1,6 @@
 package org.example.Utilts;
 
+import org.example.View.Funcionarios;
 import org.example.model.Funcionario;
 
 import java.util.ArrayList;
@@ -8,7 +9,7 @@ import java.util.Scanner;
 
 public class Menu {
     private Scanner scanner = new Scanner(System.in);
-    private Funcionario funcionario = new Funcionario();
+    private Funcionarios funcionarios = new Funcionarios();
 
     public void exibirMenu() {
         int opcao = -1;
@@ -24,7 +25,7 @@ public class Menu {
             scanner.nextLine(); // Limpar buffer
 
             switch (opcao) {
-                case 1 -> funcionario.m
+                case 1 -> funcionarios.Menu();
 
                 case 3 -> System.out.println("Funcionalidade de Pedido em desenvolvimento...");
                 case 0 -> System.out.println("Saindo...");

@@ -4,7 +4,7 @@ import org.example.dto.Funcionario.FuncionarioRequest;
 
 import java.util.Scanner;
 
-public class funcionarios {
+public class Funcionarios {
     private Scanner scanner = new Scanner(System.in);
 
     public void Menu() {
