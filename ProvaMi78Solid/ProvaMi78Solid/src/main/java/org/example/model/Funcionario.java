@@ -1,35 +1,62 @@
 package org.example.model;
 
 public class Funcionario {
-    private String[] funcNomes = new String[10];
-    private String[] funcCargos = new String[10];
-    private double[] funcSalarios = new double[10];
-    private String funcTotal = "0";
+    private long id;
+    private String nome;
+    private String cargo;
+    private double salario;
 
-    public class validarNome{
-        public boolean validar(Funcionario func){
-            return func.funcNomes.length < 10;
-        }
+    public Funcionario(long id, String nome, String cargo, double salario) {
+        this.id = id;
+        this.nome = nome;
+        this.cargo = cargo;
+        this.salario = salario;
     }
 
-    public class validarCargo{
-        public boolean validar(Funcionario func){
-            return func.funcCargos.length < 10;
-        }
+    public Funcionario(String nome, String cargo, double salario) {
+        this.nome = nome;
+        this.cargo = cargo;
+        this.salario = salario;
     }
 
-    public class validarSalario{
-        public boolean validar(Funcionario func){
-            return func.funcSalarios.length < 10;
-        }
-    }
-
-    public class validarFuncionariosTotal{
-        public boolean validar(Funcionario func){
-            return funcTotal.length() < 5;
-        }
+    public Funcionario() {
 
     }
 
+    public long getId() {
+        return id;
+    }
 
+    public void setId(long id) {
+        this.id = id;
+    }
+
+    public String getNome() {
+        return nome;
+    }
+
+    public void setNome(String nome) {
+        this.nome = nome;
+    }
+
+    public String getCargo() {
+        return cargo;
+    }
+
+    public void setCargo(String cargo) {
+        this.cargo = cargo;
+    }
+
+    public double getSalario() {
+        return salario;
+    }
+
+    public void setSalario(double salario) {
+        this.salario = salario;
+    }
+
+    @Override
+    public String toString(){
+        return nome + "( - " + cargo + " - ) R$" + salario;
+    }
 }

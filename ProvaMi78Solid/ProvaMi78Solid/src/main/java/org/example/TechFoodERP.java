@@ -50,6 +50,7 @@ public class TechFoodERP {
                     break;
 
                 case 2: // PAGAMENTOS E AUMENTO (Viola SRP e OCP)
+
                     System.out.print("Código do funcionário: "); int Cod
                         = scanner.nextInt();
                     System.out.print("Porcentagem de aumento (ex: 10): "); double aumento = scanner.nextDouble();
@@ -85,7 +86,7 @@ public class TechFoodERP {
                     pratoEstoque[pCod] += qtd;
                     break;
 
-                case 5: // VENDA COMPLEXA (Viola SRP, OCP, LSP, ISP, DIP)
+                case 5: // VENDA COMPLEXA (Viola SRP, OCP, LSP, ISP, DIP)  --- Feito ---
                     System.out.println(" - NOVA VENDA -");
                     for(int i=0; i<pratoTotal; i ++) System.out.println(i
                             + ": " + pratoNomes[i] + " [Estoque: " + pratoEstoque[i] + "]");
@@ -111,8 +112,10 @@ public class TechFoodERP {
                         System.out.print("Parcelas: "); int parc =
                                 scanner.nextInt();
                         valorFinal = valorBase * 1.05; // Juros fixos
+
                     } else if(pg == 3) { // PIX
                             valorFinal = valorBase * 0.90; //10% OFF
+
                     } else if (pg == 4) { // ESPÉCIE
                             valorFinal = valorBase * 0.92; // 8% OFF
                     }

@@ -1,33 +1,67 @@
 package org.example.model;
 
 public class Prato {
-    private String[] pratoNomes = new String[20];
-    private double[] pratoPrecos = new double[20];
-    private int[] pratoEstoque = new int[20];
-    private String pratoTotal = "0";
+    private long id;
+    private String nome;
+    private double preco;
+    private int estoque;
 
-    public class validarNomePrato{
-        public boolean validar(Prato prato){
-            return prato.pratoNomes.length < 20;
-        }
+    public Prato(long id, String nome, double preco, int estoque) {
+        this.id = id;
+        this.nome = nome;
+        this.preco = preco;
+        this.estoque = estoque;
     }
 
-    public class validarPreco{
-        public boolean validar(Prato prato){
-            return prato.pratoPrecos.length < 20;
-        }
+    public long getId() {
+        return id;
     }
 
-    public class validarEstoque{
-        public boolean validar(Prato prato){
-            return prato.pratoEstoque.length < 20;
-        }
+    public void setId(long id) {
+        this.id = id;
     }
 
-    public class validarTotal{
-        public boolean validar(Prato prato){
-            return prato.pratoTotal.length() < 10;
-        }
+    public Prato(String nome, double preco, int estoque) {
+        this.nome = nome;
+        this.preco = preco;
+        this.estoque = estoque;
     }
 
-}
+    public String getNome() {
+        return nome;
+    }
+
+    public void setNome(String nome) {
+        this.nome = nome;
+    }
+
+    public double getPreco() {
+        return preco;
+    }
+
+    public void setPreco(double preco) {
+        this.preco = preco;
+    }
+
+    public int getEstoque() {
+        return estoque;
+    }
+
+    public void setEstoque(int estoque) {
+        this.estoque = estoque;
+    }
+
+    public void diminuirEstoque(int quantidade) {
+        if(quantidade < estoque) throw new RuntimeException("Estoque esta com pouco produto");
+        estoque -= estoque;
+    }
+
+    public void adicicionarEstoque(int quantidade){
+        estoque += estoque;
+    }
+
+    @Override
+    public String toString() {
+        return nome + " | RS " + preco + " | Estoque: " + estoque;
+    }
+ }
